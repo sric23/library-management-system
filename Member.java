@@ -1,6 +1,10 @@
+import java.util.*;
+
 public abstract class Member {
     private String id;
     private String name;
+
+    List<Loan>currLoans;
 
     Member(String id, String name)
     {
@@ -16,6 +20,21 @@ public abstract class Member {
     public String getName()
     {
         return name;
+    }
+
+    public List<Loan> getCurrLoans()
+    {
+        return currLoans;
+    }
+
+    public void removeLoan(Loan loan)
+    {
+        currLoans.remove(loan);
+    }
+
+    public void addLoan(Loan loan)
+    {
+        currLoans.add(loan);
     }
 
     abstract int getMaxItems();
