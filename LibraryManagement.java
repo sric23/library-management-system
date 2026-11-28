@@ -28,6 +28,21 @@ public class LibraryManagement {
     {
         catalog.put(id, new ReferenceBook(id, title, author));
     }
-    
+
+    public void addMember(String id, String name, String type)
+    {
+        type=type.toUpperCase();
+        switch(type)
+        {
+            case "STUDENT":
+                members.put(id, new Student(id, name));
+            
+            case "STAFF":
+                members.put(id, new Staff(id, name));
+                
+            case "FACULTY":
+                members.put(id, new Faculty(id, name));
+        }
+    }
 }
 
