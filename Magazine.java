@@ -17,4 +17,10 @@ public class Magazine extends LibraryItem implements Borrowable{
     {
         return 1.0;
     }
+
+    @Override 
+    public String getType()
+    {
+        return "MAGAZINE";
+    }
 }

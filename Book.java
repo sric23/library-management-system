@@ -17,4 +17,10 @@ public class Book extends LibraryItem implements Borrowable{
     {
         return 2.0;
     }
+
+    @Override 
+    public String getType()
+    {
+        return "BOOK";
+    }
 }

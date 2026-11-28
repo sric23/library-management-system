@@ -19,4 +19,6 @@ public abstract class LibraryItem {
     }
 
     public abstract double getFineRate();
+
+    public abstract String getType();
 }

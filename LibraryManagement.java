@@ -149,7 +149,7 @@ public class LibraryManagement {
             for(LibraryItem i:ans)
             {
                 String title=i.getTitle();
-                System.out.println(i.getId()+"|"+i.getClass().getSimpleName().toUpperCase()+"|"+title);
+                System.out.println(i.getId()+"|"+i.getType()+"|"+title);
             }
         }
     }
@@ -242,7 +242,7 @@ public class LibraryManagement {
                         status="AVAILABLE";
                     }
                 }
-                System.out.println(i.getId()+"|"+i.getClass().getSimpleName().toUpperCase()+"|"+status);
+                System.out.println(i.getId()+"|"+i.getType()+"|"+status);
             }
         }
     }

@@ -17,4 +17,10 @@ public class ReferenceBook extends LibraryItem{
     {
         return 0.0;
     }
+
+    @Override 
+    public String getType()
+    {
+        return "REFERENCE";
+    }
 }
