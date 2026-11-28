@@ -204,4 +204,46 @@ public class LibraryManagement {
             }
         }
     }
+
+    public void listInventory()
+    {
+        if(catalog.isEmpty())
+        {
+            System.out.println("NONE");
+        }
+        else
+        {
+            List<LibraryItem>l=new ArrayList<>(catalog.values());
+            l.sort(Comparator.comparing(LibraryItem::getId));
+            for(LibraryItem i:l)
+            {
+                String status="";
+                if(!(i instanceof Borrowable))
+                {
+                    status="NOT_BORROWABLE";
+                }
+                else
+                {
+                    String memId=null;
+                    for(Loan x:loansPresent)
+                    {
+                        if(x.getItem().getId().equals(i.getId()))
+                        {
+                            memId=x.getMember().getId();
+                            break;
+                        }
+                    }
+                    if(memId!=null)
+                    {
+                        status="ON_LOAN|"+memId;
+                    }
+                    else
+                    {
+                        status="AVAILABLE";
+                    }
+                }
+                System.out.println(i.getId()+"|"+i.getClass().getSimpleName().toUpperCase()+"|"+status);
+            }
+        }
+    }
 }
