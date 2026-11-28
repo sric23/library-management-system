@@ -8,15 +8,15 @@ public abstract class LibraryItem {
         this.title=title;
     }
 
-    String getId()
+    public String getId()
     {
         return id;
     }
 
-    String getTitle()
+    public String getTitle()
     {
         return title;
     }
 
-    abstract double getFineRate();
+    public abstract double getFineRate();
 }
