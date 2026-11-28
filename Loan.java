@@ -25,5 +25,18 @@ public class Loan {
         return borrowDay;
     }
 
-    
+    public int getDueDate()
+    {
+        return borrowDay+member.getLoanPeriod();
+    }
+
+    public int getDaysLate(int curr)
+    {
+        return Math.max(0, curr-getDueDate());
+    }
+
+    public double getFine(int curr)
+    {
+        return getDaysLate(curr)*item.getFineRate();
+    }
 }
