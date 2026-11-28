@@ -114,7 +114,6 @@ public class LibraryManagement {
             throw new ItemNotOnLoanException(itemId);
         }
 
-        LibraryItem i=y.getItem();
         Member m=y.getMember();
         double fee=y.getFine(currDay);
         m.removeLoan(y);
