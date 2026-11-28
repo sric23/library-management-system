@@ -89,4 +89,36 @@ public class LibraryManagement {
         m.addLoan(x);
         loansPresent.add(x);
     }
+
+    public double returnItem(String itemId) throws ItemNotFoundException, ItemNotOnLoanException
+    {
+        boolean itemFound=catalog.containsKey(itemId);
+        if(!itemFound)
+        {
+            throw new ItemNotFoundException(itemId);
+        }
+
+        boolean onLoan=false;
+        Loan y=null;
+        for(Loan l:loansPresent)
+        {
+            if(((l.getItem()).getId()).equals(itemId))
+            {
+                y=l;
+                onLoan=true;
+                break;
+            }
+        }
+        if(!onLoan)
+        {
+            throw new ItemNotOnLoanException(itemId);
+        }
+
+        LibraryItem i=y.getItem();
+        Member m=y.getMember();
+        double fee=y.getFine(currDay);
+        m.removeLoan(y);
+        loansPresent.remove(y);
+        return fee;
+    }
 }
