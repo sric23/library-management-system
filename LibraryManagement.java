@@ -13,5 +13,21 @@ public class LibraryManagement {
         this.members=new HashMap<>();
         this.loansPresent=new ArrayList<>();
     }
+
+    public void addBook(String id, String title, String author)
+    {
+        catalog.put(id, new Book(id, title, author));
+    }
+
+    public void addMagazine(String id, String title, String issue)
+    {
+        catalog.put(id, new Magazine(id, title, issue));
+    }
+
+    public void addReference(String id, String title, String author)
+    {
+        catalog.put(id, new ReferenceBook(id, title, author));
+    }
+    
 }
 
