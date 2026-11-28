@@ -130,19 +130,52 @@ public class LibraryManagement {
     public void search(String text)
     {
         String t=text.toUpperCase();
-        boolean found=false;
+        List<LibraryItem>ans=new ArrayList<>();
         for(LibraryItem i:catalog.values())
         {
             String title=i.getTitle();
             if(title.toUpperCase().contains(t))
             {
-                found=true;
+                ans.add(i);
+            }
+        }
+        if(ans.isEmpty())
+        {
+            System.out.println("NONE");
+        }
+        else
+        {
+            ans.sort(Comparator.comparing(LibraryItem::getTitle));
+            for(LibraryItem i:ans)
+            {
+                String title=i.getTitle();
                 System.out.println(i.getId()+"|"+i.getClass().getSimpleName().toUpperCase()+"|"+title);
             }
         }
-        if(!found)
+    }
+
+    public void listLoans(String memberId) throws MemberNotFoundException
+    {
+        boolean memFound=members.containsKey(memberId);
+        if(!memFound)
+        {
+            throw new MemberNotFoundException(memberId);
+        }
+        Member m=members.get(memberId);
+        //does not sort og!!
+        List<Loan>l=new ArrayList<>(m.getCurrLoans());
+        if(l.isEmpty())
         {
             System.out.println("NONE");
+        }
+        else
+        {
+            l.sort(Comparator.comparing(Loan::getDueDate).thenComparing(loan->loan.getItem().getId()));
+            for(Loan x:l)
+            {
+                LibraryItem i=x.getItem();
+                System.out.println(i.getId()+"|"+i.getTitle()+"|"+x.getDueDate());
+            }
         }
     }
 }
