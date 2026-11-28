@@ -14,6 +14,11 @@ public class LibraryManagement {
         this.loansPresent=new ArrayList<>();
     }
 
+    public int getCurrDay()
+    {
+        return currDay;
+    }
+
     public void addBook(String id, String title, String author)
     {
         catalog.put(id, new Book(id, title, author));
