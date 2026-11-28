@@ -17,4 +17,6 @@ public abstract class LibraryItem {
     {
         return title;
     }
+
+    abstract double getFineRate();
 }
