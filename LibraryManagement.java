@@ -127,5 +127,22 @@ public class LibraryManagement {
         currDay+=days;
     }
 
-    
+    public void search(String text)
+    {
+        String t=text.toUpperCase();
+        boolean found=false;
+        for(LibraryItem i:catalog.values())
+        {
+            String title=i.getTitle();
+            if(title.toUpperCase().contains(t))
+            {
+                found=true;
+                System.out.println(i.getId()+"|"+i.getClass().getSimpleName().toUpperCase()+"|"+title);
+            }
+        }
+        if(!found)
+        {
+            System.out.println("NONE");
+        }
+    }
 }
