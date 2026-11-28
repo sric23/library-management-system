@@ -45,7 +45,7 @@ public class LibraryManagement {
         }
     }
 
-    public void borrow(String memberId, String itemId) throws ItemNotFoundException, MemberNotFoundException, ItemNotAvailableException, BorrowLimitExceededException
+    public int borrow(String memberId, String itemId) throws ItemNotFoundException, MemberNotFoundException, ItemNotAvailableException, BorrowLimitExceededException
     {
         boolean itemFound=catalog.containsKey(itemId);
         if(!itemFound)
@@ -88,6 +88,7 @@ public class LibraryManagement {
         Loan x=new Loan(m, i, currDay);
         m.addLoan(x);
         loansPresent.add(x);
+        return x.getDueDate();
     }
 
     public double returnItem(String itemId) throws ItemNotFoundException, ItemNotOnLoanException
