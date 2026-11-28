@@ -178,4 +178,30 @@ public class LibraryManagement {
             }
         }
     }
+
+    public void listOverdue()
+    {
+        List<Loan>l=new ArrayList<>();
+        for(Loan x:loansPresent)
+        {
+            if(x.getDaysLate(currDay)>0)
+            {
+                l.add(x);
+            }
+        }
+        if(l.isEmpty())
+        {
+            System.out.println("NONE");
+        }
+        else
+        {
+            //- instead of reversed!!!
+            l.sort(Comparator.comparing((Loan x)-> -x.getDaysLate(currDay)).thenComparing(x->x.getItem().getId()));
+            for(Loan x:l)
+            {
+                LibraryItem i=x.getItem();
+                System.out.println(i.getId()+"|"+x.getMember().getId()+"|"+x.getDaysLate(currDay)+"|"+x.getFine(currDay));
+            }
+        }
+    }
 }
