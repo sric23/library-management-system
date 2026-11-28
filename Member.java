@@ -18,5 +18,7 @@ public abstract class Member {
         return name;
     }
 
-    
+    abstract int getMaxItems();
+
+    abstract int getLoanPeriod();
 }
