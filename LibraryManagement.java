@@ -121,4 +121,11 @@ public class LibraryManagement {
         loansPresent.remove(y);
         return fee;
     }
+
+    public void advanceDays(int days)
+    {
+        currDay+=days;
+    }
+
+    
 }
