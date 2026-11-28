@@ -44,5 +44,10 @@ public class LibraryManagement {
                 members.put(id, new Faculty(id, name));
         }
     }
+
+    public void borrow(String member, String itemId)
+    {
+        
+    }
 }
 
