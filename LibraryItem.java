@@ -8,5 +8,13 @@ public abstract class LibraryItem {
         this.title=title;
     }
 
-    
+    String getId()
+    {
+        return id;
+    }
+
+    String getTitle()
+    {
+        return title;
+    }
 }
