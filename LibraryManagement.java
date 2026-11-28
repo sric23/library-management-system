@@ -6,6 +6,19 @@ public class LibraryManagement {
     private Map<String, Member> members;
     private List<Loan> loansPresent;
 
+    private static String printDouble(double f)
+    {
+        if(f<=0)
+        {
+            return "0";
+        }
+        if(f==Math.floor(f))
+        {
+            return Long.toString((long)f);
+        }
+        return Double.toString(f);
+    }
+
     public LibraryManagement()
     {
         this.currDay=0;
@@ -41,12 +54,15 @@ public class LibraryManagement {
         {
             case "STUDENT":
                 members.put(id, new Student(id, name));
+                break;
             
             case "STAFF":
                 members.put(id, new Staff(id, name));
+                break;
                 
             case "FACULTY":
                 members.put(id, new Faculty(id, name));
+                break;
         }
     }
 
@@ -205,7 +221,7 @@ public class LibraryManagement {
             for(Loan x:l)
             {
                 LibraryItem i=x.getItem();
-                System.out.println(i.getId()+"|"+x.getMember().getId()+"|"+x.getDaysLate(currDay)+"|"+x.getFine(currDay));
+                System.out.println(i.getId()+"|"+x.getMember().getId()+"|"+x.getDaysLate(currDay)+"|"+printDouble(x.getFine(currDay)));
             }
         }
     }

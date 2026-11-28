@@ -1,6 +1,19 @@
 import java.util.*;
 
 public class Main {
+    private static String printDouble(double f)
+    {
+        if(f<=0)
+        {
+            return "0";
+        }
+        if(f==Math.floor(f))
+        {
+            return Long.toString((long)f);
+        }
+        return Double.toString(f);
+    }
+
     public static void main(String[]args)
     {
         Scanner sc=new Scanner(System.in);
@@ -44,14 +57,7 @@ public class Main {
                     case "RETURN"->
                     {
                         double f=lm.returnItem(parts[1]);
-                        if(f==0)
-                        {
-                            System.out.println("OK fine 0");
-                        }
-                        else
-                        {
-                            System.out.println("OK fine "+f);
-                        }
+                        System.out.println("OK fine "+printDouble(f));
                     }
                     case "ADVANCE"->
                     {

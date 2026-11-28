@@ -4,7 +4,7 @@ public abstract class Member {
     private String id;
     private String name;
 
-    List<Loan>currLoans;
+    private List<Loan> currLoans = new ArrayList<>();
 
     Member(String id, String name)
     {
