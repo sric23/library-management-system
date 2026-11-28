@@ -45,9 +45,48 @@ public class LibraryManagement {
         }
     }
 
-    public void borrow(String member, String itemId)
+    public void borrow(String memberId, String itemId) throws ItemNotFoundException, MemberNotFoundException, ItemNotAvailableException, BorrowLimitExceededException
     {
+        boolean itemFound=catalog.containsKey(itemId);
+        if(!itemFound)
+        {
+            throw new ItemNotFoundException(itemId);
+        }
+        boolean memFound=members.containsKey(memberId);
+        if(!memFound)
+        {
+            throw new MemberNotFoundException(memberId);
+        }
+
+        LibraryItem i=catalog.get(itemId);
+        Member m=members.get(memberId);
+        if(!(i instanceof Borrowable))
+        {
+            throw new ItemNotAvailableException(itemId+" cannot be borrowed");
+        }
+
+        boolean onLoan=false;
+        for(Loan l:loansPresent)
+        {
+            if(((l.getItem()).getId()).equals(itemId))
+            {
+                onLoan=true;
+                break;
+            }
+        }
+
+        if(onLoan)
+        {
+            throw new ItemNotAvailableException(itemId+" is on loan");
+        }
+
+        if(m.getMaxItems()<=m.getCurrLoans().size())
+        {
+            throw new BorrowLimitExceededException(memberId+" has reached the limit of "+m.getMaxItems());
+        }
         
+        Loan x=new Loan(m, i, currDay);
+        m.addLoan(x);
+        loansPresent.add(x);
     }
 }
-
